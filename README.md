@@ -1,25 +1,55 @@
 # Cardex — Pokémon Card Tracker
 
-Cardex is a React web app for Pokémon Trading Card Game collectors. Search cards, save favorites to your collection, view estimated value, and log trades with friends—all using browser storage for a fast, lightweight experience.
+Cardex is a React app for searching Pokémon Trading Card Game cards, building a collection, estimating collection value, and logging trades.
+
+**Live demo:** https://pokemon-tracker-app-kohl.vercel.app
 
 ## Features
 
-- Search Pokémon cards using the Pokémon TCG API
-- Add cards to a collection
-- View estimated collection value
-- Log trades with friend name, cards given, cards received, and date
-- Persist data in browser localStorage
-- Build-ready for static hosting or deployment
+- Search cards through the Pokémon TCG API
+- Review card images, sets, rarity, and available market prices
+- Add and remove cards in a personal collection
+- View card count and estimated collection value
+- Log cards given and received in trades
+- Persist collection and trade history in browser `localStorage`
+- Installable web app manifest and standard app icons
 
-## Notes
+## Tech stack
 
-- Search results are fetched from `https://api.pokemontcg.io/v2/cards`
-- Collection and trade history are stored locally in the browser
-- Search requires at least 2 characters to begin querying
+- React 19
+- Create React App (`react-scripts`)
+- JavaScript (JSX) and CSS
+- Pokémon TCG API
+- Browser local storage
 
-## Available Scripts
+## Run locally
 
-- `npm start` — start the development server
-- `npm run build` — create a production build
-- `npm test` — run the test suite
-- `npm run eject` — eject the Create React App configuration
+```bash
+npm install
+npm start
+```
+
+Open the local URL printed by Create React App. Search starts after entering at least two characters.
+
+## Verify and build
+
+```bash
+npm test -- --watchAll=false
+npm run build
+```
+
+The production output is generated in `build/`.
+
+## Project structure
+
+```text
+public/                    HTML shell, manifest, icons, and robots.txt
+src/index.js               React entry point
+src/App.js                 Application wrapper
+src/pokemon-tracker_1.jsx  Cardex interface and application logic
+src/App.test.js            Component smoke test
+```
+
+## Data and external services
+
+Card searches use `https://api.pokemontcg.io/v2/cards`. Collection and trade records remain in the current browser; clearing browser storage removes them. No application backend is required.
